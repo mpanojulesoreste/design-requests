@@ -1,0 +1,1846 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mattoo Pediatrics - Expert Pediatric Care Since 2000 | Dr. Deepali Mattoo</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #2563eb;
+            --primary-light: #3b82f6;
+            --primary-dark: #1d4ed8;
+            --accent: #f59e0b;
+            --accent-light: #fbbf24;
+            --success: #10b981;
+            --surface: #ffffff;
+            --surface-2: #f8fafc;
+            --surface-3: #f1f5f9;
+            --text-primary: #0f172a;
+            --text-secondary: #475569;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --border-light: #f1f5f9;
+            --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+            --shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+            --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+            --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+            --radius: 8px;
+            --radius-lg: 12px;
+            --radius-xl: 16px;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            color: var(--text-primary);
+            background-color: var(--surface);
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            line-height: 1.3;
+            color: var(--text-primary);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .container-wide {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Header */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border-light);
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        .header.scrolled {
+            background: rgba(255, 255, 255, 0.98);
+            box-shadow: var(--shadow);
+        }
+
+        .header-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px 0;
+        }
+
+        .logo {
+            font-family: 'Poppins', sans-serif;
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+            letter-spacing: -0.025em;
+        }
+
+        .nav {
+            display: flex;
+            align-items: center;
+            list-style: none;
+            gap: 32px;
+        }
+
+        .nav a {
+            font-weight: 500;
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: color 0.2s ease;
+            position: relative;
+        }
+
+        .nav a:hover {
+            color: var(--primary);
+        }
+
+        .nav a.active {
+            color: var(--primary);
+        }
+
+        .nav a.active::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: var(--primary);
+            border-radius: 1px;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .language-btn {
+            padding: 8px 12px;
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            background: transparent;
+            color: var(--text-secondary);
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .language-btn:hover {
+            background: var(--surface-2);
+            border-color: var(--primary);
+        }
+
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px 24px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: var(--radius);
+            font-weight: 500;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-size: 14px;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-1px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .btn-secondary {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px 24px;
+            background: transparent;
+            color: var(--primary);
+            border: 1px solid var(--primary);
+            border-radius: var(--radius);
+            font-weight: 500;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-size: 14px;
+        }
+
+        .btn-secondary:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* Mobile Menu */
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 8px;
+            color: var(--text-secondary);
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 120px 0 80px;
+            background: linear-gradient(135deg, var(--surface) 0%, var(--surface-2) 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 80%;
+            height: 200%;
+            background: linear-gradient(45deg, rgba(37, 99, 235, 0.03) 0%, rgba(245, 158, 11, 0.02) 100%);
+            border-radius: 50%;
+            transform: rotate(-15deg);
+        }
+
+        .hero-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+            position: relative;
+        }
+
+        .hero-text h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            line-height: 1.1;
+            margin-bottom: 24px;
+            letter-spacing: -0.025em;
+        }
+
+        .hero-subtitle {
+            font-size: 1.25rem;
+            color: var(--primary);
+            font-weight: 500;
+            margin-bottom: 16px;
+        }
+
+        .hero-description {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            margin-bottom: 32px;
+            line-height: 1.7;
+        }
+
+        .hero-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 32px;
+            margin-bottom: 40px;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-number {
+            display: block;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            line-height: 1;
+            margin-bottom: 8px;
+        }
+
+        .stat-label {
+            font-size: 0.875rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            font-weight: 500;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 16px;
+            margin-bottom: 48px;
+        }
+
+        .hero-image {
+            position: relative;
+        }
+
+        .image-placeholder {
+            width: 100%;
+            height: 500px;
+            background: linear-gradient(135deg, var(--surface-2) 0%, var(--surface-3) 100%);
+            border-radius: var(--radius-xl);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-muted);
+            font-size: 1rem;
+            text-align: center;
+            border: 2px dashed var(--border);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .trust-indicators {
+            display: flex;
+            justify-content: center;
+            gap: 24px;
+            margin-top: 24px;
+        }
+
+        .indicator {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            background: var(--surface);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-sm);
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+        }
+
+        .indicator-icon {
+            width: 16px;
+            height: 16px;
+            color: var(--accent);
+        }
+
+        /* Services Section */
+        .services {
+            padding: 80px 0;
+            background: var(--surface);
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 64px;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 16px;
+            letter-spacing: -0.025em;
+        }
+
+        .section-subtitle {
+            font-size: 1.125rem;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 32px;
+        }
+
+        .service-card {
+            background: var(--surface);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-xl);
+            padding: 32px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary) 0%, var(--accent) 100%);
+        }
+
+        .service-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-xl);
+            border-color: var(--primary);
+        }
+
+        .service-header {
+            margin-bottom: 24px;
+        }
+
+        .service-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .service-subtitle {
+            color: var(--text-muted);
+            font-size: 0.875rem;
+        }
+
+        .service-description {
+            color: var(--text-secondary);
+            margin-bottom: 24px;
+            line-height: 1.6;
+        }
+
+        .service-features {
+            list-style: none;
+            margin-bottom: 24px;
+        }
+
+        .service-features li {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 6px 0;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        .service-features li::before {
+            content: '✓';
+            color: var(--success);
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        /* About Section */
+        .about {
+            padding: 80px 0;
+            background: var(--surface-2);
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 64px;
+            align-items: start;
+        }
+
+        .about-image {
+            position: sticky;
+            top: 120px;
+        }
+
+        .doctor-image {
+            width: 100%;
+            height: 400px;
+            background: linear-gradient(135deg, var(--surface-2) 0%, var(--surface-3) 100%);
+            border-radius: var(--radius-xl);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-muted);
+            text-align: center;
+            border: 2px dashed var(--border);
+            margin-bottom: 24px;
+        }
+
+        .credentials-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+        }
+
+        .credential {
+            background: var(--surface);
+            padding: 16px;
+            border-radius: var(--radius);
+            text-align: center;
+            border: 1px solid var(--border-light);
+        }
+
+        .credential-icon {
+            font-size: 1.5rem;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .credential-text {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        .about-info h2 {
+            font-size: 2.25rem;
+            margin-bottom: 16px;
+        }
+
+        .about-subtitle {
+            color: var(--primary);
+            font-weight: 500;
+            margin-bottom: 24px;
+        }
+
+        .about-description {
+            color: var(--text-secondary);
+            margin-bottom: 32px;
+            line-height: 1.7;
+        }
+
+        .info-section {
+            margin-bottom: 32px;
+        }
+
+        .info-section h4 {
+            font-size: 1.1rem;
+            margin-bottom: 16px;
+            color: var(--text-primary);
+        }
+
+        .languages-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+
+        .language-tag {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            padding: 8px 16px;
+            border-radius: var(--radius);
+            text-align: center;
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+        }
+
+        .quote {
+            background: var(--surface);
+            border-left: 4px solid var(--primary);
+            padding: 24px;
+            border-radius: var(--radius);
+            font-style: italic;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        /* Staff Section */
+        .staff {
+            padding: 80px 0;
+            background: var(--surface);
+        }
+
+        .staff-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 32px;
+            margin-top: 48px;
+        }
+
+        .staff-card {
+            background: var(--surface);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-xl);
+            padding: 32px 24px;
+            text-align: center;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .staff-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary) 0%, var(--accent) 100%);
+        }
+
+        .staff-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-xl);
+            border-color: var(--primary);
+        }
+
+        .staff-image {
+            width: 120px;
+            height: 120px;
+            background: linear-gradient(135deg, var(--surface-2) 0%, var(--surface-3) 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-muted);
+            font-size: 0.875rem;
+            text-align: center;
+            border: 3px solid var(--border);
+            margin: 0 auto 24px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .staff-name {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--text-primary);
+        }
+
+        .staff-title {
+            color: var(--primary);
+            font-weight: 500;
+            margin-bottom: 16px;
+            font-size: 0.95rem;
+        }
+
+        .staff-description {
+            color: var(--text-secondary);
+            line-height: 1.6;
+            margin-bottom: 20px;
+            font-size: 0.9rem;
+        }
+
+        .staff-specialties {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+
+        .specialty-tag {
+            background: var(--surface-2);
+            color: var(--text-secondary);
+            padding: 4px 12px;
+            border-radius: var(--radius);
+            font-size: 0.8rem;
+            font-weight: 500;
+            border: 1px solid var(--border-light);
+        }
+
+        .staff-languages {
+            color: var(--text-muted);
+            font-size: 0.875rem;
+            font-style: italic;
+        }
+
+        /* Features Section */
+        .features {
+            padding: 80px 0;
+            background: var(--surface);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 32px;
+            margin-top: 48px;
+        }
+
+        .feature {
+            text-align: center;
+            padding: 32px 24px;
+        }
+
+        .feature-icon {
+            width: 64px;
+            height: 64px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            border-radius: var(--radius-lg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 24px;
+            color: white;
+            font-size: 1.5rem;
+        }
+
+        .feature h4 {
+            font-size: 1.125rem;
+            margin-bottom: 12px;
+        }
+
+        .feature p {
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        /* Contact Section */
+        .contact {
+            padding: 80px 0;
+            background: var(--surface-2);
+        }
+
+        .contact-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 64px;
+        }
+
+        .contact-info h3 {
+            font-size: 1.5rem;
+            margin-bottom: 24px;
+        }
+
+        .offices-grid {
+            display: grid;
+            gap: 24px;
+            margin-bottom: 32px;
+        }
+
+        .office {
+            background: var(--surface);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-lg);
+            padding: 24px;
+        }
+
+        .office-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .office-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--primary);
+            border-radius: var(--radius);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+
+        .office h4 {
+            font-size: 1.125rem;
+            color: var(--primary);
+        }
+
+        .office-details {
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        .contact-form {
+            background: var(--surface);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-xl);
+            padding: 32px;
+        }
+
+        .form-group {
+            margin-bottom: 24px;
+        }
+
+        .form-label {
+            display: block;
+            font-weight: 500;
+            margin-bottom: 8px;
+            color: var(--text-primary);
+        }
+
+        .form-input,
+        .form-select,
+        .form-textarea {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            font-size: 14px;
+            transition: all 0.2s ease;
+            background: var(--surface);
+        }
+
+        .form-input:focus,
+        .form-select:focus,
+        .form-textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        .form-textarea {
+            resize: vertical;
+            height: 120px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--text-primary);
+            color: white;
+            padding: 48px 0 24px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 32px;
+            margin-bottom: 32px;
+        }
+
+        .footer-section h4 {
+            color: white;
+            margin-bottom: 16px;
+            font-size: 1.125rem;
+        }
+
+        .footer-section p,
+        .footer-section a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            line-height: 1.6;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .footer-section a:hover {
+            color: var(--accent);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 24px;
+            text-align: center;
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .hero-content {
+                grid-template-columns: 1fr;
+                gap: 48px;
+                text-align: center;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+                gap: 48px;
+            }
+
+            .contact-content {
+                grid-template-columns: 1fr;
+                gap: 48px;
+            }
+
+            .staff-grid {
+                grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav {
+                display: none;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .hero {
+                padding: 100px 0 60px;
+            }
+
+            .hero-text h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero-stats {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 16px;
+            }
+
+            .hero-actions {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .hero-actions a {
+                width: 100%;
+                max-width: 280px;
+                text-align: center;
+            }
+
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .staff-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .trust-indicators {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .credentials-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .languages-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .staff-specialties {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .specialty-tag {
+                width: 100%;
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 0 16px;
+            }
+
+            .hero-text h1 {
+                font-size: 2rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .hero-stats {
+                grid-template-columns: 1fr;
+                gap: 24px;
+            }
+
+            .stat-number {
+                font-size: 2rem;
+            }
+        }
+
+        /* Utilities */
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeIn 0.6s ease forwards;
+        }
+
+        @keyframes fadeIn {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header" id="header">
+        <div class="container">
+            <div class="header-content">
+                <a href="#" class="logo">Mattoo Pediatrics</a>
+                
+                <nav>
+                    <ul class="nav">
+                        <li><a href="#home" class="active">Home</a></li>
+                        <li><a href="#services">Services</a></li>
+                        <li><a href="#about">About Dr. Mattoo</a></li>
+                        <li><a href="#staff">Our Staff</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </nav>
+
+                <div class="header-actions">
+                    <button class="language-btn">🌐 EN | ES</button>
+                    <a href="#appointment" class="btn-primary">Book Appointment</a>
+                    <button class="mobile-menu-btn">
+                        <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <div class="hero-subtitle">Trusted Pediatric Care Since 2000</div>
+                    <h1>Caring for Your Child's Health Journey</h1>
+                    <p class="hero-description">
+                        Dr. Deepali Mattoo provides comprehensive, compassionate pediatric care with multilingual expertise, 
+                        serving Plainfield and Newark families with personalized attention and medical excellence.
+                    </p>
+                    
+                    <div class="hero-stats">
+                        <div class="stat">
+                            <span class="stat-number">25+</span>
+                            <span class="stat-label">Years Experience</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-number">4</span>
+                            <span class="stat-label">Languages Spoken</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-number">2</span>
+                            <span class="stat-label">Convenient Locations</span>
+                        </div>
+                    </div>
+
+                    <div class="hero-actions">
+                        <a href="#appointment" class="btn-primary">Schedule Appointment</a>
+                        <a href="#services" class="btn-secondary">Our Services</a>
+                    </div>
+                </div>
+                
+                <div class="hero-image">
+                    <div class="image-placeholder">
+                        <img src="doctor.jpg" alt="Dr. Mattoo" />
+                    </div>
+                    <div class="trust-indicators">
+                        <div class="indicator">
+                            <span class="indicator-icon">⭐</span>
+                            <span>4.8 Rating</span>
+                        </div>
+                        <div class="indicator">
+                            <span class="indicator-icon">🏥</span>
+                            <span>Board Certified</span>
+                        </div>
+                        <div class="indicator">
+                            <span class="indicator-icon">🌍</span>
+                            <span>Multilingual</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services" id="services">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Comprehensive Pediatric Services</h2>
+                <p class="section-subtitle">
+                    Expert medical care tailored to every stage of your child's development, from newborn to adolescent.
+                </p>
+            </div>
+            
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-header">
+                        <h3 class="service-title">Newborn & Infant Care</h3>
+                        <p class="service-subtitle">Ages 0-12 months</p>
+                    </div>
+                    <p class="service-description">
+                        Comprehensive care for your newest family member, focusing on healthy development, 
+                        feeding guidance, and milestone tracking during these crucial early months.
+                    </p>
+                    <ul class="service-features">
+                        <li>Newborn wellness exams</li>
+                        <li>Feeding & nutrition support</li>
+                        <li>Development assessments</li>
+                        <li>Immunization schedule</li>
+                        <li>Sleep guidance</li>
+                    </ul>
+                    <a href="#appointment" class="btn-secondary" onclick="showServiceInfo('newborn')">Learn More</a>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-header">
+                        <h3 class="service-title">Toddler & Preschool</h3>
+                        <p class="service-subtitle">Ages 1-5 years</p>
+                    </div>
+                    <p class="service-description">
+                        Supporting your active toddler's growth with milestone tracking, behavioral guidance, 
+                        and preparation for school readiness during these formative years.
+                    </p>
+                    <ul class="service-features">
+                        <li>Milestone monitoring</li>
+                        <li>Behavioral consultations</li>
+                        <li>School readiness assessments</li>
+                        <li>Nutrition counseling</li>
+                        <li>Safety education</li>
+                    </ul>
+                    <a href="#appointment" class="btn-secondary" onclick="showServiceInfo('toddler')">Learn More</a>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-header">
+                        <h3 class="service-title">School Age</h3>
+                        <p class="service-subtitle">Ages 6-12 years</p>
+                    </div>
+                    <p class="service-description">
+                        Comprehensive health management for school-aged children, including physical exams, 
+                        sports medicine, and addressing academic and social development needs.
+                    </p>
+                    <ul class="service-features">
+                        <li>Annual physical exams</li>
+                        <li>Sports physicals</li>
+                        <li>ADHD evaluations</li>
+                        <li>School health forms</li>
+                        <li>Chronic condition management</li>
+                    </ul>
+                    <a href="#appointment" class="btn-secondary" onclick="showServiceInfo('school')">Learn More</a>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-header">
+                        <h3 class="service-title">Adolescent Health</h3>
+                        <p class="service-subtitle">Ages 13-18 years</p>
+                    </div>
+                    <p class="service-description">
+                        Sensitive, confidential care addressing the unique physical and emotional challenges 
+                        of adolescence, preparing teens for healthy adulthood.
+                    </p>
+                    <ul class="service-features">
+                        <li>Mental health screening</li>
+                        <li>Puberty guidance</li>
+                        <li>College prep physicals</li>
+                        <li>Confidential counseling</li>
+                        <li>Reproductive health education</li>
+                    </ul>
+                    <a href="#appointment" class="btn-secondary" onclick="showServiceInfo('adolescent')">Learn More</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-image">
+                    <div class="doctor-image">
+                        <img src="doctor.jpg" alt="Dr. Mattoo" />
+                    </div>
+                    <div class="credentials-grid">
+                        <div class="credential">
+                            <span class="credential-icon">🏥</span>
+                            <span class="credential-text">Board Certified</span>
+                        </div>
+                        <div class="credential">
+                            <span class="credential-icon">⏰</span>
+                            <span class="credential-text">25+ Years</span>
+                        </div>
+                        <div class="credential">
+                            <span class="credential-icon">🌍</span>
+                            <span class="credential-text">4 Languages</span>
+                        </div>
+                        <div class="credential">
+                            <span class="credential-icon">👨‍👩‍👧‍👦</span>
+                            <span class="credential-text">Family Focused</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="about-info">
+                    <h2>Meet Dr. Deepali Mattoo</h2>
+                    <p class="about-subtitle">Board-Certified Pediatrician & Community Health Advocate</p>
+                    
+                    <p class="about-description">
+                        Dr. Deepali Mattoo has been a cornerstone of pediatric healthcare in the Plainfield and Newark 
+                        communities since 2000. Her commitment to providing culturally sensitive, comprehensive care 
+                        has made her a trusted partner for hundreds of families throughout their children's health journeys.
+                    </p>
+
+                    <div class="info-section">
+                        <h4>Education & Credentials</h4>
+                        <p class="about-description">
+                            Dr. Deepali Mattoo graduated from Odessa Med Institute Odessa Ukraine in 1996. She is affiliated with medical facilities JFK University Medical Center and University Hospital. 
+                        </p>
+                    </div>
+
+                    <div class="info-section">
+                        <h4>Languages Spoken</h4>
+                        <div class="languages-grid">
+                            <div class="language-tag">🇺🇸 English</div>
+                            <div class="language-tag">🇪🇸 Spanish</div>
+                            <div class="language-tag">🇮🇳 Hindi</div>
+                            <div class="language-tag">🇮🇳 Punjabi</div>
+                            <div class="language-tag">🇷🇺 Russian</div>
+                        </div>
+                    </div>
+
+                    <div class="quote">
+                        "I believe healthcare extends beyond treating symptoms. My approach focuses on building 
+                        lasting relationships with families, understanding cultural needs, and providing guidance 
+                        that supports both children and parents throughout the developmental journey."
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Staff Section -->
+    <section class="staff" id="staff">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Meet Our Caring Team</h2>
+                <p class="section-subtitle">
+                    Our experienced, multilingual staff is dedicated to providing exceptional care and support for every family we serve.
+                </p>
+            </div>
+            
+            <div class="staff-grid">
+                <div class="staff-card">
+                    <div class="staff-image">
+                        <img src="doctor.jpg" style="width: 50%; height: auto;" alt="Dr. Deepali Mattoo" />
+                    </div>
+                    <h3 class="staff-name">Dr. Deepali Mattoo</h3>
+                    <p class="staff-title">Lead Pediatrician & Practice Owner</p>
+                    <p class="staff-description">
+                        Board-certified pediatrician with 25+ years of experience providing comprehensive care to Plainfield and Newark families. Passionate about culturally sensitive healthcare and building lasting family relationships.
+                    </p>
+                    <div class="staff-specialties">
+                        <span class="specialty-tag">General Pediatrics</span>
+                        <span class="specialty-tag">Adolescent Health</span>
+                        <span class="specialty-tag">Preventive Care</span>
+                    </div>
+                    <p class="staff-languages">Speaks: English, Spanish, Hindi, Punjabi, Russian</p>
+                </div>
+
+                <div class="staff-card">
+                    <div class="staff-image">
+                        <img src="doctor.jpg" style="width: 50%; height: auto;" alt="Maria Alvarado" />
+                    </div>
+                    <h3 class="staff-name">Maria Alvarado</h3>
+                    <p class="staff-title">Office Manager</p>
+                    <p class="staff-description">
+                        Maria is the backbone of our practice, ensuring smooth operations and a welcoming environment for families. With a background in healthcare administration, she is dedicated to supporting our team and patients.
+                    </p>
+                    <div class="staff-specialties">
+                        <span class="specialty-tag">Well-Child Care</span>
+                        <span class="specialty-tag">Acute Illness</span>
+                        <span class="specialty-tag">Parent Education</span>
+                    </div>
+                    <p class="staff-languages">Speaks: English, Spanish</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Why Families Choose Us</h2>
+                <p class="section-subtitle">
+                    Experience the difference of personalized, culturally-sensitive pediatric care in a modern, welcoming environment.
+                </p>
+            </div>
+            
+            <div class="features-grid">
+                <div class="feature">
+                    <div class="feature-icon">🌍</div>
+                    <h4>Multilingual Excellence</h4>
+                    <p>Dr. Mattoo's fluency in four languages ensures clear communication with diverse families, eliminating barriers and building trust through understanding.</p>
+                </div>
+
+                <div class="feature">
+                    <div class="feature-icon">📅</div>
+                    <h4>Same-Day Availability</h4>
+                    <p>When your child needs care, we're here. Same-day sick visits and flexible scheduling accommodate busy family lives and urgent health needs.</p>
+                </div>
+
+                <div class="feature">
+                    <div class="feature-icon">💻</div>
+                    <h4>Modern Technology</h4>
+                    <p>Advanced patient portal, telehealth options, and digital health records provide convenient access to your child's healthcare information.</p>
+                </div>
+
+                <div class="feature">
+                    <div class="feature-icon">🏥</div>
+                    <h4>Two Convenient Locations</h4>
+                    <p>Easily accessible offices in Plainfield and Newark, designed with families in mind, offering comfort and convenience for all appointments.</p>
+                </div>
+
+                <div class="feature">
+                    <div class="feature-icon">❤️</div>
+                    <h4>Comprehensive Care</h4>
+                    <p>From routine wellness visits to complex medical conditions, we provide complete pediatric services under one roof with personalized attention.</p>
+                </div>
+
+                <div class="feature">
+                    <div class="feature-icon">👨‍👩‍👧‍👦</div>
+                    <h4>Family Partnership</h4>
+                    <p>We believe in collaborative care, working closely with parents and caregivers to develop personalized health plans for each child's unique needs.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Schedule Your Visit Today</h2>
+                <p class="section-subtitle">
+                    Ready to experience exceptional pediatric care? Contact us to schedule an appointment or learn more about our services.
+                </p>
+            </div>
+            
+            <div class="contact-content">
+                <div class="contact-info">
+                    <h3>Our Locations</h3>
+                    
+                    <div class="offices-grid">
+                        <div class="office">
+                            <div class="office-header">
+                                <div class="office-icon">🏥</div>
+                                <h4>Plainfield Office</h4>
+                            </div>
+                            <div class="office-details">
+                                <p><strong>Address:</strong> 201 E. Front St., Plainfield, NJ 07060</p>
+                                <p><strong>Phone:</strong> (908) 514-8578</p>
+                                <p><strong>Hours:</strong></p>
+                                <p>Monday - Friday: 9:00 AM - 5:00 PM</p>
+                                <p>Saturday: 9:00 AM - 2:00 PM</p>
+                                <p>Sunday: Closed</p>
+                            </div>
+                        </div>
+
+                        <div class="office">
+                            <div class="office-header">
+                                <div class="office-icon">🏥</div>
+                                <h4>Newark Office</h4>
+                            </div>
+                            <div class="office-details">
+                                <p><strong>Address:</strong> 88 Congress St., Newark, NJ 07105</p>
+                                <p><strong>Phone:</strong> (973) 658-8026</p>
+                                <p><strong>Hours:</strong></p>
+                                <p>Monday, Wednesday, Friday: 10:00 AM - 4:00 PM</p>
+                                <p>Tuesday, Thursday: 2:00 PM - 6:00 PM</p>
+                                <p>Weekend: By appointment</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div style="margin-top: 32px;">
+                        <h4>Emergency Care</h4>
+                        <p style="color: var(--text-secondary); line-height: 1.6;">
+                            For medical emergencies, please call 911 or visit your nearest emergency room. 
+                            For urgent after-hours concerns, our nurse triage line is available to guide you.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="contact-form" id="appointment">
+                    <h3>Request an Appointment</h3>
+                    <form>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label">Child's First Name *</label>
+                                <input type="text" class="form-input" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Child's Last Name *</label>
+                                <input type="text" class="form-input" required>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label">Child's Age</label>
+                                <select class="form-select">
+                                    <option>Select age range</option>
+                                    <option>Newborn (0-3 months)</option>
+                                    <option>Infant (3-12 months)</option>
+                                    <option>Toddler (1-3 years)</option>
+                                    <option>Preschool (3-5 years)</option>
+                                    <option>School age (6-12 years)</option>
+                                    <option>Teenager (13-18 years)</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Preferred Location</label>
+                                <select class="form-select">
+                                    <option>Plainfield Office</option>
+                                    <option>Newark Office</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label">Parent/Guardian Name *</label>
+                                <input type="text" class="form-input" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Phone Number *</label>
+                                <input type="tel" class="form-input" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Email Address</label>
+                            <input type="email" class="form-input">
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Visit Type</label>
+                            <select class="form-select">
+                                <option>Well-child visit</option>
+                                <option>Sick visit</option>
+                                <option>Annual physical</option>
+                                <option>New patient visit</option>
+                                <option>Follow-up appointment</option>
+                                <option>Sports physical</option>
+                                <option>School forms</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Additional Notes</label>
+                            <textarea class="form-textarea" placeholder="Please describe any concerns, symptoms, or special needs for this visit..."></textarea>
+                        </div>
+
+                        <button type="submit" class="btn-primary" style="width: 100%;">Request Appointment</button>
+                        
+                        <p style="font-size: 0.875rem; color: var(--text-muted); margin-top: 16px; text-align: center;">
+                            We'll contact you within 24 hours to confirm your appointment time.
+                        </p>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>Mattoo Pediatrics</h4>
+                    <p>Providing exceptional pediatric care to Plainfield and Newark families since 2000.</p>
+                    <p>Board-certified • Multilingual • Compassionate</p>
+                    <p>📧 mattoopediatrics@gmail.com</p>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Our Services</h4>
+                    <a href="#services" onclick="scrollToService('newborn')">Newborn & Infant Care</a>
+                    <a href="#services" onclick="scrollToService('toddler')">Toddler & Preschool</a>
+                    <a href="#services" onclick="scrollToService('school')">School Age Care</a>
+                    <a href="#services" onclick="scrollToService('adolescent')">Adolescent Health</a>
+                    <a href="#services">Preventive Care</a>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Patient Resources</h4>
+                    <a href="#" onclick="showComingSoon('Patient Portal')">Patient Portal</a>
+                    <a href="#" onclick="showComingSoon('Vaccination Schedules')">Vaccination Schedules</a>
+                    <a href="#" onclick="showComingSoon('Development Milestones')">Development Milestones</a>
+                    <a href="#" onclick="showComingSoon('Insurance Information')">Insurance Information</a>
+                    <a href="#" onclick="showComingSoon('Forms & Documents')">Forms & Documents</a>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Contact Information</h4>
+                    <p><strong>Plainfield:</strong> (908) 514-8578</p>
+                    <p>201 E. Front St., Plainfield, NJ 07060</p>
+                    <p><strong>Newark:</strong> (973) 658-8026</p>
+                    <p>88 Congress St., Newark, NJ 07105</p>
+                    <p>🌐 Languages: English, Spanish, Hindi, Punjabi</p>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2025 Mattoo Pediatrics. All rights reserved. | 
+                <a href="#" onclick="showComingSoon('Privacy Policy')" style="color: rgba(255, 255, 255, 0.7);">Privacy Policy</a> | 
+                <a href="#" onclick="showComingSoon('Terms of Service')" style="color: rgba(255, 255, 255, 0.7);">Terms of Service</a> | 
+                <a href="#" onclick="showComingSoon('HIPAA Notice')" style="color: rgba(255, 255, 255, 0.7);">HIPAA Notice</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Header scroll effect
+        window.addEventListener('scroll', () => {
+            const header = document.getElementById('header');
+            if (window.scrollY > 100) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // Active navigation highlighting
+        const sections = document.querySelectorAll('section[id]');
+        const navLinks = document.querySelectorAll('.nav a');
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (window.scrollY >= sectionTop - 200) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === `#${current}`) {
+                    link.classList.add('active');
+                }
+            });
+        });
+
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Service information function
+        function showServiceInfo(serviceType) {
+            const serviceInfo = {
+                newborn: {
+                    title: "Newborn & Infant Care",
+                    details: "• First 24-48 hour newborn exam\n• Breastfeeding support and guidance\n• Feeding schedules and nutrition advice\n• Sleep training recommendations\n• Growth and development monitoring\n• Newborn screening follow-ups\n• Postpartum support for parents",
+                    schedule: "Book your newborn's first appointment within 3-5 days of hospital discharge."
+                },
+                toddler: {
+                    title: "Toddler & Preschool Care",
+                    details: "• Developmental milestone assessments\n• Behavioral guidance and support\n• Potty training advice\n• Language development evaluation\n• Social skills development\n• Nutrition and feeding guidance\n• Safety and injury prevention\n• School readiness preparation",
+                    schedule: "Regular check-ups every 6 months during toddler years."
+                },
+                school: {
+                    title: "School Age Care",
+                    details: "• Annual comprehensive physical exams\n• Sports participation physicals\n• Vision and hearing screenings\n• ADHD evaluations and management\n• Learning disability assessments\n• Chronic condition management\n• School health form completion\n• Mental health screening",
+                    schedule: "Annual physicals recommended, with sports physicals as needed."
+                },
+                adolescent: {
+                    title: "Adolescent Health Services",
+                    details: "• Confidential health discussions\n• Mental health and depression screening\n• Puberty and development guidance\n• Sexual health education\n• College preparation physicals\n• Acne and skin care management\n• Eating disorder screening\n• Substance abuse counseling",
+                    schedule: "Annual visits with additional appointments as needed for support."
+                }
+            };
+
+            const service = serviceInfo[serviceType];
+            if (service) {
+                alert(`${service.title}\n\nServices Include:\n${service.details}\n\nScheduling: ${service.schedule}\n\nTo schedule an appointment, please call:\nPlainfield: (908) 514-8578\nNewark: (973) 658-8026`);
+            }
+        }
+
+        // Scroll to specific service
+        function scrollToService(serviceType) {
+            document.getElementById('services').scrollIntoView({
+                behavior: 'smooth',
+                block: 'start'
+            });
+            // Highlight the specific service after scrolling
+            setTimeout(() => {
+                showServiceInfo(serviceType);
+            }, 1000);
+        }
+
+        // Coming Soon function for placeholder links
+        function showComingSoon(featureName) {
+            alert(`${featureName} Coming Soon!\n\nWe're working hard to bring you this feature. In the meantime, please contact our office directly:\n\nPlainfield: (908) 514-8578\nNewark: (973) 658-8026\n\nOr email us at: mattoopediatrics@gmail.com\n\nThank you for your patience!`);
+        }
+
+        // Form submission with enhanced validation
+        document.querySelector('.contact-form form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Get form data
+            const formData = new FormData(this);
+            const childFirstName = this.querySelector('input[type="text"]').value;
+            const childLastName = this.querySelectorAll('input[type="text"]')[1].value;
+            const parentName = this.querySelectorAll('input[type="text"]')[2].value;
+            const phone = this.querySelector('input[type="tel"]').value;
+            
+            // Simple form validation
+            const requiredFields = this.querySelectorAll('[required]');
+            let isValid = true;
+            let errorMessage = '';
+            
+            requiredFields.forEach(field => {
+                if (!field.value.trim()) {
+                    field.style.borderColor = '#ef4444';
+                    isValid = false;
+                    errorMessage += `• ${field.previousElementSibling.textContent}\n`;
+                } else {
+                    field.style.borderColor = '';
+                }
+            });
+            
+            // Phone number validation
+            const phoneRegex = /^\(?([0-9]{3})\)?[-. ]?([0-9]{3})[-. ]?([0-9]{4})$/;
+            if (phone && !phoneRegex.test(phone)) {
+                this.querySelector('input[type="tel"]').style.borderColor = '#ef4444';
+                isValid = false;
+                errorMessage += '• Valid phone number\n';
+            }
+            
+            if (isValid) {
+                // Show success message with appointment details
+                const location = this.querySelector('select').value;
+                const visitType = this.querySelectorAll('select')[2].value;
+                
+                alert(`❌ This is a test! Appointment Request not Submitted!\n\nPatient: ${childFirstName} ${childLastName}\nParent/Guardian: ${parentName}\nPhone: ${phone}\nLocation: ${location}\nVisit Type: ${visitType}\n\n📞 Next Steps:\nOur office will contact you within 24 hours to confirm your appointment time and provide any necessary pre-visit instructions.\n\nFor urgent concerns, please call:\nPlainfield: (908) 514-8578\nNewark: (973) 658-8026\n\nThank you for choosing Mattoo Pediatrics!`);
+                this.reset();
+            } else {
+                alert(`❌ Please Complete Required Fields:\n\n${errorMessage}\nAll required fields must be filled out before submitting your appointment request.`);
+            }
+        });
+
+        // Language toggle with more detailed information
+        document.querySelector('.language-btn').addEventListener('click', function() {
+            alert(`🌐 Multilingual Services Available\n\nDr. Deepali Mattoo and our staff speak:\n• English (Primary)\n• Spanish (Español)\n• Hindi (हिंदी)\n• Punjabi (ਪੰਜਾਬੀ)\n• Russian (Русский)\n\n📧 Website Translation:\nLa versión en español del sitio web estará disponible pronto.\nThe Spanish version of our website will be available soon.\n\n📞 For immediate assistance in your preferred language:\nPlainfield: (908) 514-8578\nNewark: (973) 658-8026`);
+        });
+
+        // Enhanced mobile menu functionality
+        let mobileMenuOpen = false;
+        document.querySelector('.mobile-menu-btn').addEventListener('click', function() {
+            mobileMenuOpen = !mobileMenuOpen;
+            
+            if (mobileMenuOpen) {
+                // Create mobile menu overlay
+                const overlay = document.createElement('div');
+                overlay.id = 'mobile-menu-overlay';
+                overlay.style.cssText = `
+                    position: fixed;
+                    top: 0;
+                    left: 0;
+                    right: 0;
+                    bottom: 0;
+                    background: rgba(0,0,0,0.5);
+                    z-index: 1001;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                `;
+                
+                const menu = document.createElement('div');
+                menu.style.cssText = `
+                    background: white;
+                    border-radius: 12px;
+                    padding: 32px;
+                    margin: 20px;
+                    max-width: 300px;
+                    width: 100%;
+                    text-align: center;
+                    box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.3);
+                `;
+                
+                menu.innerHTML = `
+                    <h3 style="margin-bottom: 24px; color: var(--primary);">Navigation Menu</h3>
+                    <div style="display: flex; flex-direction: column; gap: 16px;">
+                        <a href="#home" style="padding: 12px; text-decoration: none; color: var(--text-primary); border: 1px solid var(--border); border-radius: 8px;">🏠 Home</a>
+                        <a href="#services" style="padding: 12px; text-decoration: none; color: var(--text-primary); border: 1px solid var(--border); border-radius: 8px;">🏥 Services</a>
+                        <a href="#about" style="padding: 12px; text-decoration: none; color: var(--text-primary); border: 1px solid var(--border); border-radius: 8px;">👩‍⚕️ About Dr. Mattoo</a>
+                        <a href="#staff" style="padding: 12px; text-decoration: none; color: var(--text-primary); border: 1px solid var(--border); border-radius: 8px;">👥 Our Staff</a>
+                        <a href="#contact" style="padding: 12px; text-decoration: none; color: var(--text-primary); border: 1px solid var(--border); border-radius: 8px;">📞 Contact</a>
+                        <a href="#appointment" style="padding: 12px; text-decoration: none; color: white; background: var(--primary); border-radius: 8px; margin-top: 8px;">📅 Book Appointment</a>
+                    </div>
+                    <button onclick="closeMobileMenu()" style="margin-top: 24px; padding: 8px 16px; background: transparent; border: 1px solid var(--border); border-radius: 6px; cursor: pointer;">Close Menu</button>
+                `;
+                
+                overlay.appendChild(menu);
+                document.body.appendChild(overlay);
+                document.body.style.overflow = 'hidden';
+                
+                // Add click handlers for menu items
+                menu.querySelectorAll('a').forEach(link => {
+                    link.addEventListener('click', closeMobileMenu);
+                });
+                
+                // Close menu when clicking overlay
+                overlay.addEventListener('click', function(e) {
+                    if (e.target === overlay) {
+                        closeMobileMenu();
+                    }
+                });
+            }
+        });
+
+        // Close mobile menu function
+        function closeMobileMenu() {
+            const overlay = document.getElementById('mobile-menu-overlay');
+            if (overlay) {
+                overlay.remove();
+                document.body.style.overflow = '';
+                mobileMenuOpen = false;
+            }
+        }
+
+        // Form field focus effects with enhanced UX
+        document.querySelectorAll('.form-input, .form-select, .form-textarea').forEach(field => {
+            field.addEventListener('focus', function() {
+                this.parentElement.style.transform = 'translateY(-2px)';
+                this.style.borderColor = 'var(--primary)';
+                this.style.boxShadow = '0 0 0 3px rgba(37, 99, 235, 0.1)';
+            });
+            
+            field.addEventListener('blur', function() {
+                this.parentElement.style.transform = '';
+                if (!this.value) {
+                    this.style.borderColor = '';
+                    this.style.boxShadow = '';
+                }
+            });
+
+            // Real-time validation feedback
+            field.addEventListener('input', function() {
+                if (this.hasAttribute('required') && this.value.trim()) {
+                    this.style.borderColor = 'var(--success)';
+                } else if (this.hasAttribute('required')) {
+                    this.style.borderColor = '';
+                }
+            });
+        });
+
+        // Enhanced fade in animations on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('fade-in');
+                    entry.target.style.animationDelay = `${Math.random() * 0.3}s`;
+                }
+            });
+        }, observerOptions);
+
+        // Observe multiple elements for animations
+        document.querySelectorAll('.service-card, .feature, .office, .staff-card').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Phone number formatting
+        document.querySelector('input[type="tel"]').addEventListener('input', function(e) {
+            let value = e.target.value.replace(/\D/g, '');
+            if (value.length >= 6) {
+                value = `(${value.slice(0,3)}) ${value.slice(3,6)}-${value.slice(6,10)}`;
+            } else if (value.length >= 3) {
+                value = `(${value.slice(0,3)}) ${value.slice(3)}`;
+            }
+            e.target.value = value;
+        });
+
+
+        // Initialize page with enhanced startup
+        document.addEventListener('DOMContentLoaded', function() {
+            // Set initial active nav item
+            const homeLink = document.querySelector('.nav a[href="#home"]');
+            if (homeLink) {
+                homeLink.classList.add('active');
+            }
+            
+            // Add smooth entrance animations with staggered timing
+            setTimeout(() => {
+                document.querySelectorAll('.hero-text > *').forEach((el, index) => {
+                    el.style.animationDelay = `${index * 0.1}s`;
+                    el.classList.add('fade-in');
+                });
+            }, 100);
+
+            // Add emergency info to emergency-related text
+            const emergencyElements = document.querySelectorAll('p, div');
+            emergencyElements.forEach(el => {
+                if (el.textContent.toLowerCase().includes('emergency') || el.textContent.toLowerCase().includes('urgent')) {
+                    el.style.cursor = 'pointer';
+                    el.title = 'Click for emergency contact information';
+                }
+            });
+
+            // Add keyboard navigation support
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape' && mobileMenuOpen) {
+                    closeMobileMenu();
+                }
+            });
+
+            console.log('🏥 Mattoo Pediatrics Website Loaded Successfully');
+            console.log('📞 Contact: Plainfield (908) 514-8578 | Newark (973) 658-8026');
+        });
+
+        // Add click tracking for analytics (placeholder)
+        document.addEventListener('click', function(e) {
+            if (e.target.tagName === 'A' || e.target.tagName === 'BUTTON') {
+                console.log(`User clicked: ${e.target.textContent || e.target.value || 'Button'}`);
+            }
+        });
+
+        // Add form auto-save functionality (placeholder)
+        const form = document.querySelector('.contact-form form');
+        if (form) {
+            const formFields = form.querySelectorAll('input, select, textarea');
+            formFields.forEach(field => {
+                field.addEventListener('change', function() {
+                    // In a real implementation, this would save to localStorage
+                    console.log(`Form field updated: ${this.name || this.type}`);
+                });
+            });
+        }
+    </script>
+</body>
+</html>
